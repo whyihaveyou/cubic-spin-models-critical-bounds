@@ -1,0 +1,438 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage[skip=6pt,font=small]{caption}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\sq}{\square}
+\newcommand{\PP}{\mathbb P}
+
+\title{Rigorous bounds on the critical points of the three-dimensional Ashkin--Teller, four-state Potts and Blume--Capel models}
+\author{Author Name\thanks{Affiliation. E-mail: \texttt{author@example.org}}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The Ashkin--Teller, Potts and Blume--Capel models are classical generalisations of the Ising model. On the cubic lattice they are known to have phase transitions, but rigorous bounds on the location of their critical points are scarce. Recently the critical coupling of the three-dimensional Ising model itself has been confined to a narrow rigorous interval. We show how this interval, and the methods behind it, can be transferred to these three models. For the Ashkin--Teller model we introduce a comparison in which the partner spins are summed out on edge-disjoint unit squares. The result is an Ising model with an explicit coupling. It yields an explicit region of the phase diagram in which the product spin is ordered while the individual spins are disordered, and bounds on the critical line of the individual spins that become as sharp as the Ising interval for strong four-spin coupling. On the four-state Potts line it gives $1.5416<e^{\beta_c}<2.1504$. For the Blume--Capel model we use its representation by two coupled Ising models, which makes a finite-volume sharpness criterion and the infrared bound available. Exact computations on a $25$-site ball then give upper and lower bounds on the critical temperature across the crystal-field range $-6\le D/J\le0$.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\paragraph{The three-dimensional Ising model.}
+The nearest-neighbour Ising ferromagnet on the cubic lattice $\Z^3$ has no known exact solution, and its critical coupling $K_c^{\mathrm I}$ has long been known only numerically, $e^{2K_c^{\mathrm I}}\approx1.5579$ \cite{FXL18}. The companion paper \cite{Comp} proves the upper and lower bounds
+\begin{equation}\label{eq:input}
+ R_-<e^{2K_c^{\mathrm I}}<R_+,
+\end{equation}
+where
+\[
+ R_-=1.5416304831\ldots,\qquad R_+=\frac{18874999999514449}{11930000000000000}=1.5821458507\ldots,
+\]
+and $R_-$ is the explicit rational number \eqref{eq:Rminus}. A pair of upper and lower bounds on a critical parameter will be called a \emph{window}, and we call \eqref{eq:input} the \emph{Ising window}. Its width is about $2.6\%$ of its value. This paper asks what the Ising window, and the methods used to prove it, imply for other three-dimensional spin models.
+
+\paragraph{The models.}
+The \emph{Ashkin--Teller model} \cite{AT43} has two Ising spins $\sigma_x,\tau_x$ at each site, each with its own nearest-neighbour coupling $J$, and a four-spin coupling $U$ between the products $\rho_x=\sigma_x\tau_x$. It contains two decoupled Ising models ($U=0$) and the four-state Potts model ($U=J$) as special cases \cite{Wu82}. In two dimensions its phase diagram is understood rigorously \cite{ADG24}. In three dimensions simulations \cite{DBGK80} show three phases: a disordered phase, a fully ordered phase, and an intermediate phase in which the product $\rho$ is ordered while $\sigma$ and $\tau$ are not.
+
+The \emph{Blume--Capel model} \cite{Blu66,Cap66} has spins $S_x\in\{-1,0,1\}$. The value $0$ is a vacancy, and a crystal field $D$ controls how costly occupied sites are. For $D$ below a tricritical value the transition is continuous and in the Ising universality class. Above it the transition becomes first order. The existence of a tricritical point was proved by Gunaratnam, Krachun and Panagiotis \cite{GKP24}, and its location has been estimated numerically \cite{MFB24}.
+
+\paragraph{What is known rigorously.}
+For both models, standard arguments prove that phase transitions occur, and correlation inequalities relate them to the Ising model \cite{PV97,GKP24}. Explicit numerical bounds on their critical points are rare. An example is the bound $k_BT_c/J\le3.678$ for the Blume--Capel model at $D=0$, obtained from correlation identities \cite{SBM12}. The aim of this paper is to provide such bounds systematically, with explicit and checkable constants.
+
+\paragraph{Two ways to transfer the Ising window.}
+The simplest way to use \eqref{eq:input} is a direct comparison. If the conditional law of some spins is dominated by an Ising model, as happens for $\sigma$ in the Ashkin--Teller model given $\rho$, the Ising window immediately gives a bound on the disordered side. Bounds on the ordered side, and both sides of the Blume--Capel transition, require other tools. We use two.
+
+The first tool is the \emph{square trace} (Section~\ref{sec:square}). We partition the edges of $\Z^3$ into edge-disjoint unit squares and sum out the partner spins of the Ashkin--Teller model one square at a time. This produces an Ising model for the remaining spin with an explicit coupling $F_\sq$, plus two- and four-spin terms that are nonnegative and can be dropped. Summing out the partners edge by edge gives a smaller coupling, so the squares capture genuinely more of the interaction.
+
+The second tool is the \emph{two-copy representation} of the Blume--Capel model \cite{GKP24}, which writes $S_x$ as the average of two Ising spins. It makes the Ising toolbox available for the Blume--Capel model itself: the finite-volume sharpness criterion of Duminil-Copin and Tassion \cite{DCT16} on the disordered side, and the infrared bound \cite{FSS76,FILS78} on the ordered side. Both reduce to exact rational computations on the $25$-site ball $\{\|x\|_1\le2\}$.
+
+\paragraph{Results.}
+Table~\ref{tab:summary} collects the main bounds, and Figure~\ref{fig:windows} shows them in the parameter planes.
+\begin{itemize}
+\item \emph{Ashkin--Teller} (Theorem~\ref{th:AT}). Three explicit criteria for disorder of $\sigma$, order of $\sigma$ and order of $\rho$. Together they give an explicit region where $\rho$ is ordered and $\sigma,\tau$ are disordered, and bounds on the critical line of $\sigma$ that converge to the Ising window as $U\to\infty$.
+\item \emph{Four-state Potts} (Corollary~\ref{cor:potts}). $R_-<e^{\beta_c}<2.150382$. The upper bound improves the value $2R_+-1=2.16429$ that follows from the comparison inequalities of Aizenman, Chayes, Chayes and Newman \cite{ACCN88}.
+\item \emph{Blume--Capel} (Theorem~\ref{th:BC}). Windows for $e^{K_c}$ on each unit strip of $-6\le D/J\le0$. At $D=0$ they give $2.896<k_BT_c/J<3.564$, which improves the bound $3.678$ of \cite{SBM12}. Proposition~\ref{prop:BCuniv} adds the bound $k_BT_c/J<2/\log R_-=4.6206\ldots$, valid for every $D$.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Main bounds. The critical parameters are defined in Sections~\ref{sec:AT} and \ref{sec:BC}. Numerical estimates are from simulations.}
+\label{tab:summary}
+\begin{tabular}{@{}llccl@{}}
+\toprule
+model & parameter & window & numerical & reference\\
+\midrule
+Ising (input) & $e^{2K_c}$ & $(1.5416,\ 1.5822)$ & $1.5579$ & \eqref{eq:input}, \cite{FXL18}\\
+Ashkin--Teller, $e^{2U}=9/2$ & $e^{2J_c^\sigma}$ & $(1.2416,\ 1.2972)$ & -- & Table~\ref{tab:AT}\\
+four-state Potts & $e^{\beta_c}$ & $(1.5416,\ 2.1504)$ & $1.875$ & Cor.~\ref{cor:potts}, \cite{BBD08}\\
+three-state Potts & $e^{\beta_c}$ & $(1.5416,\ 1.8733)$ & -- & Rem.~\ref{rem:related}\\
+four-state clock & $e^{\beta_c}$ & $(1.5416,\ 1.5822)$ & $1.5579$ & Rem.~\ref{rem:related}\\
+Blume--Capel, $D=0$ & $k_BT_c/J$ & $(2.896,\ 3.564)$ & $3.196$ & Thm.~\ref{th:BC}, \cite{MFB24}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig_phase_windows.pdf}
+\caption{Regions certified in this paper. (a) Ashkin--Teller model with $r=e^{2J}$ and $s=e^{2U}$. To the left of the vertical line $e^{4J}=R_-$ the spins $\sigma,\tau$ are disordered, and above the green curve the product $\rho$ is ordered. To the right of the solid red curve $\sigma,\tau$ are ordered by the square trace; the dashed curve is the single-edge trace. The thick segment on the diagonal $U=J$ is the four-state Potts window. (b) Blume--Capel model, in temperature units $k_BT_c/J=1/K_c$. The grey staircase is the window of Theorem~\ref{th:BC} on each unit strip of $D/J$: the model is ordered below it and disordered above it. The black bar is the window at $D=0$, and the circle is the Monte Carlo estimate there \cite{MFB24}. The dashed line is the bound of Proposition~\ref{prop:BCuniv}, valid for every $D$.}
+\label{fig:windows}
+\end{figure}
+
+\paragraph{Organisation.}
+Section~\ref{sec:prelim} fixes conventions and lists the correlation inequalities. Section~\ref{sec:square} proves the square-trace comparison, Section~\ref{sec:AT} applies it to the Ashkin--Teller and Potts models, and Section~\ref{sec:BC} treats the Blume--Capel model. Section~\ref{sec:discussion} compares the bounds with numerical estimates and discusses improvements.
+
+\section{Conventions and inputs}\label{sec:prelim}
+
+All models live on $\Z^3$ with nearest-neighbour edges $\langle xy\rangle$, each unoriented edge counted once. For a finite box $\Lambda$, the \emph{plus boundary condition} fixes every spin outside $\Lambda$ to its maximal value. By the correlation inequalities below, the finite-volume plus measures of each model are monotone in $\Lambda$, so the \emph{plus state} and its magnetisation $m_+$ are defined as limits along increasing boxes. A model is \emph{ordered} if $m_+>0$ and \emph{disordered} if $m_+=0$.
+
+\paragraph{Correlation inequalities.}
+We use the Griffiths inequalities in the general form of Kelly--Sherman \cite{KS68} and Ginibre \cite{Gin70}. For $\pm1$ spins with Hamiltonian $-\sum_A J_A\sigma_A$, where $\sigma_A=\prod_{x\in A}\sigma_x$ and all $J_A\ge0$, every correlation $\langle\sigma_B\rangle$ is nonnegative and nondecreasing in each $J_A$. Ginibre's form also allows spins with an arbitrary even single-site distribution. Fixing a spin to $+1$ is the limit of a positive field, so the inequalities hold under the plus boundary condition. We also use the FKG inequality for the Blume--Capel model.
+
+\paragraph{The Ising window.}
+Write $m^{\mathrm I}_+(K)$ for the plus-state magnetisation of the Ising model with coupling $K$. By sharpness of the phase transition \cite{ABF87,DCT16}, the plus-state two-point function decays exponentially for $K<K_c^{\mathrm I}$, while $m^{\mathrm I}_+(K)>0$ for $K>K_c^{\mathrm I}$. The lower endpoint of \eqref{eq:input} is
+\begin{equation}\label{eq:Rminus}
+ R_-=\frac{275442362401406827838944754146320499627}{178669509598593172161055245853679500373}.
+\end{equation}
+We use \eqref{eq:input} only in the following form: the Ising model is disordered, with exponentially decaying correlations, if $e^{2K}\le R_-$, and ordered if $e^{2K}\ge R_+$.
+
+\section{The square-trace comparison}\label{sec:square}
+
+\subsection{Partition into unit squares}
+
+\begin{lemma}\label{lem:partition}
+The edges of $\Z^3$ are partitioned by the following unit squares: the squares in the $xz$-plane whose lower corner has even $x$ and even $z$ coordinates, the squares in the $xy$-plane whose lower corner has odd $x$ and odd $y$, and the squares in the $yz$-plane whose lower corner has even $y$ and odd $z$. Every vertex lies in exactly three of these squares.
+\end{lemma}
+
+\begin{proof}
+An edge in direction $e_1$ from $(x,y,z)$ lies in two $xz$-squares and two $xy$-squares, all with lower $x$ coordinate equal to $x$. If $x$ is even, exactly one of the two $xz$-squares has an even lower $z$ coordinate, and no $xy$-square qualifies. If $x$ is odd, exactly one of the two $xy$-squares qualifies and no $xz$-square does. Edges in the directions $e_2,e_3$ are treated in the same way. At a vertex, each of the three families has exactly one square, since among the four squares of a given orientation at the vertex the two parity conditions select exactly one.
+\end{proof}
+
+\subsection{Summing out one square}
+
+Fix $b,c\ge0$. For $u=(u_1,\dots,u_4)\in\{\pm1\}^4$ with $u_1u_2u_3u_4=1$ let
+\[
+ W(u)=\sum_{\xi\in\{\pm1\}^4}\exp\Bigl\{\sum_{i=1}^4(b+c\,u_i)\,\xi_i\xi_{i+1}\Bigr\},\qquad \xi_5=\xi_1 .
+\]
+
+\begin{lemma}\label{lem:trace}
+$W(u)$ depends only on the number $j\in\{0,2,4\}$ of indices with $u_i=-1$. Writing $W_j$ for its values, $p=\tanh(b+c)$ and $m=\tanh(b-c)$,
+\[
+ W_0=4\bigl[\cosh 4(b+c)+3\bigr],\qquad W_4=4\bigl[\cosh 4(b-c)+3\bigr],\qquad
+ \frac{W_0W_4}{W_2^2}=\frac{(1+p^4)(1+m^4)}{(1+p^2m^2)^2}\ge1 .
+\]
+Consequently
+\begin{equation}\label{eq:logW}
+ \log W(u)=C+A\sum_{i=1}^4u_i+L\sum_{1\le i<j\le4}u_iu_j,\qquad
+ A=\frac18\log\frac{W_0}{W_4}\ge0,\quad L=\frac1{16}\log\frac{W_0W_4}{W_2^2}\ge0 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The high-temperature expansion of a four-cycle with couplings $\kappa_i$ gives
+\[
+ W=16\prod_i\cosh\kappa_i\,\Bigl(1+\prod_i\tanh\kappa_i\Bigr),
+\]
+with $\tanh\kappa_i=p$ if $u_i=1$ and $\tanh\kappa_i=m$ if $u_i=-1$. This depends only on $j$ and gives the three values. The numerator minus the denominator of the ratio is $(p^2-m^2)^2$. A symmetric function on $\{u:\prod u_i=1\}$ is determined by its values at $j=0,2,4$. The polynomials $\sum u_i$ and $\sum_{i<j}u_iu_j$ take the values $(4,0,-4)$ and $(6,-2,6)$ there, and solving for the coefficients gives \eqref{eq:logW}.
+\end{proof}
+
+\subsection{The comparison theorem}
+
+The symmetric Ashkin--Teller model has spins $\sigma_x,\tau_x\in\{\pm1\}$, $\rho_x=\sigma_x\tau_x$, and weight
+\begin{equation}\label{eq:AT}
+ \exp\Bigl\{\sum_{\langle xy\rangle}\bigl[J(\sigma_x\sigma_y+\tau_x\tau_y)+U\rho_x\rho_y\bigr]\Bigr\},\qquad J,U\ge0 .
+\end{equation}
+As a system of $\pm1$ spins $(\sigma,\tau)$ it has nonnegative couplings on the monomials $\sigma_x\sigma_y$, $\tau_x\tau_y$ and $\sigma_x\sigma_y\tau_x\tau_y$, so the Griffiths inequalities apply. Any one of $\sigma,\tau,\rho$ can be chosen as the \emph{target}; the other two are its \emph{partners}. Let $g$ be the coupling of the target and $b,c$ those of the partners, so $(g;b,c)=(J;J,U)$ for $\sigma$ and $\tau$, and $(U;J,J)$ for $\rho$. The \emph{square-trace coupling} is
+\begin{equation}\label{eq:Fsq}
+ F_\sq=g+\frac18\log\frac{\cosh4(b+c)+3}{\cosh4(b-c)+3},\qquad\text{equivalently}\qquad
+ e^{8F_\sq}=e^{8g}\,\frac{H(e^{2b+2c})}{H(e^{2b-2c})},
+\end{equation}
+where $H(t)=t^2+t^{-2}+6$.
+
+\begin{theorem}[square-trace comparison]\label{th:square}
+Let $\eta$ be the target. For every finite box $\Lambda$ and every finite $B\subset\Lambda$,
+\[
+ \langle\eta_B\rangle^{\mathrm{AT},+}_{\Lambda}\ \ge\ \langle\sigma_B\rangle^{\mathrm I,+}_{\Lambda,F_\sq},
+\]
+where the right side refers to the Ising model with coupling $F_\sq$ on all edges meeting $\Lambda$, with plus boundary condition. In particular $m_+^\eta\ge m^{\mathrm I}_+(F_\sq)$.
+\end{theorem}
+
+\begin{proof}
+Take $\eta=\sigma$; the other cases are identical after relabelling. Write $\xi=\tau$ for the partner that is summed out. The weight \eqref{eq:AT} is a product over edges of $\exp\{J\sigma_x\sigma_y+(J+U\sigma_x\sigma_y)\xi_x\xi_y\}$, that is, of $\exp\{g\,\sigma_x\sigma_y+(b+c\,u_{xy})\xi_x\xi_y\}$ with $u_{xy}=\sigma_x\sigma_y$. The order of $b$ and $c$ does not affect \eqref{eq:Fsq}.
+
+Let $\mathcal Q$ be the set of squares of Lemma~\ref{lem:partition} that contain an edge meeting $\Lambda$. Give every pair $(x,Q)$ with $x\in Q\in\mathcal Q$ its own copy $\xi_{x,Q}$ of the partner spin, and let the term of each edge of $Q$ act on the copies belonging to $Q$. Add the couplings $M\xi_{x,Q}\xi_{x,Q'}$ between copies at the same site and the fields $M\xi_{x,Q}$ at sites $x\notin\Lambda$, and keep $\sigma=+1$ outside $\Lambda$. This system of $\pm1$ spins has nonnegative couplings, so $\langle\sigma_B\rangle$ is nondecreasing in $M$. As $M\to\infty$, the copies at each site merge and are fixed to $+1$ outside $\Lambda$. Since each edge lies in exactly one square, the limit is the Ashkin--Teller plus measure on $\Lambda$.
+
+At $M=0$, the copies belonging to different squares are independent given $\sigma$. Summing them out multiplies the weight of $\sigma$ by $\prod_QW(u^Q)$, where $u^Q$ lists the values $u_{xy}$ around $Q$. By Lemma~\ref{lem:trace} this equals $\exp\{\sum_Q[C+A\sum_{e\in Q}u_e+L\sum_{e\ne e'\in Q}u_eu_{e'}]\}$. Each product $u_eu_{e'}$ is a product of two or four $\sigma$-spins, with coefficient $L\ge0$. Dropping these terms decreases $\langle\sigma_B\rangle$ by the Griffiths inequalities. What remains is the Ising model with coupling $g+A=F_\sq$ on every edge meeting $\Lambda$, with $\sigma=+1$ outside $\Lambda$. Letting $\Lambda\uparrow\Z^3$ gives the bound on $m_+^\eta$.
+\end{proof}
+
+\begin{remark}\label{rem:edge}
+Summing out the partner edge by edge instead of square by square gives the \emph{single-edge coupling} $F_{\mathrm{edge}}=g+\frac12\log\frac{\cosh(b+c)}{\cosh(b-c)}$. A short computation gives $F_\sq-F_{\mathrm{edge}}=\frac18\log\frac{1+p^4}{1+m^4}$, which is positive whenever $bc>0$.
+\end{remark}
+
+\section{Ashkin--Teller and Potts models}\label{sec:AT}
+
+Write $r=e^{2J}$, $s=e^{2U}$, $m_\sigma=m_+^\sigma=m_+^\tau$ and $m_\rho=m_+^\rho$. By \eqref{eq:Fsq}, the square-trace couplings for the targets $\sigma$ and $\rho$ satisfy
+\begin{equation}\label{eq:criteria}
+ \bigl(e^{2F_\sq^\sigma}\bigr)^4=r^4\,\frac{H(rs)}{H(r/s)},\qquad
+ \bigl(e^{2F_\sq^\rho}\bigr)^4=s^4\,\frac{H(r^2)}{8}.
+\end{equation}
+
+\begin{theorem}\label{th:AT}
+Let $J,U\ge0$.
+\begin{enumerate}
+\item[(i)] If $r^2\le R_-$, then $m_\sigma=0$ and the plus-state correlations $\langle\sigma_0\sigma_x\rangle$ decay exponentially in $\|x\|$.
+\item[(ii)] If $r^4H(rs)/H(r/s)>R_+^4$, then $m_\sigma>0$ and $m_\rho>0$.
+\item[(iii)] If $s^4H(r^2)/8>R_+^4$, then $m_\rho>0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(i) Since $\tau_x\tau_y=\rho_x\rho_y\sigma_x\sigma_y$, the conditional law of $\sigma$ given $\rho$ is an Ising model with couplings $J(1+\rho_x\rho_y)\in\{0,2J\}$ and plus boundary condition. By the Griffiths inequalities its correlations are at most those of the Ising model with coupling $2J$. Averaging over $\rho$ gives $\langle\sigma_B\rangle^{\mathrm{AT},+}_\Lambda\le\langle\sigma_B\rangle^{\mathrm I,+}_{\Lambda,2J}$, and $e^{4J}\le R_-<e^{2K_c^{\mathrm I}}$. (ii) and (iii) follow from Theorem~\ref{th:square} and \eqref{eq:input}, together with $\langle\rho_0\rangle=\langle\sigma_0\tau_0\rangle\ge\langle\sigma_0\rangle\langle\tau_0\rangle$.
+\end{proof}
+
+All three conditions are monotone in $J$ and $U$, so each describes a region of the $(r,s)$ quarter plane bounded by an explicit curve, as drawn in Figure~\ref{fig:windows}(a).
+
+\begin{corollary}[critical line of $\sigma$]\label{cor:sigma}
+For $U\ge0$ let $J_c^\sigma(U)=\inf\{J:m_\sigma>0\}$, and let $r_+(U)$ be the infimum of the values $r$ that satisfy (ii). Then
+\[
+ \sqrt{R_-}<e^{K_c^{\mathrm I}}\le e^{2J_c^\sigma(U)}\le r_+(U),\qquad
+ \lim_{U\to\infty}r_+(U)=\sqrt{R_+}.
+\]
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{th:AT}(i), $m_\sigma=0$ whenever $e^{4J}<e^{2K_c^{\mathrm I}}$, which gives the lower bound. By Theorem~\ref{th:AT}(ii) and the monotonicity of $m_\sigma$ in $J$, $m_\sigma>0$ for every $r>r_+(U)$. As $s\to\infty$, $H(rs)/H(r/s)\to r^4$, so condition (ii) becomes $r^8>R_+^4$.
+\end{proof}
+
+As $U\to\infty$, the spins $\sigma$ and $\tau$ are forced to agree and form an Ising model with coupling $2J$, and the bounds of Corollary~\ref{cor:sigma} converge to the Ising window. Table~\ref{tab:AT} lists certified values of $r_+(U)$ and compares them with the single-edge coupling of Remark~\ref{rem:edge}.
+
+\begin{table}[t]
+\centering
+\caption{Bounds on $e^{2J_c^\sigma(U)}$. The lower bound $\sqrt{R_-}$ holds for every $U$. The upper bounds are the smallest four-digit numbers satisfying the order condition, checked in exact arithmetic, for the square-trace coupling (Theorem~\ref{th:AT}(ii)) and for the single-edge coupling (Remark~\ref{rem:edge}).}
+\label{tab:AT}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$e^{2U}$ & lower bound & upper bound, square trace & upper bound, single-edge trace\\
+\midrule
+$2$ & $1.2416$ & $1.3991$ & $1.4118$\\
+$3$ & $1.2416$ & $1.3359$ & $1.3586$\\
+$9/2$ & $1.2416$ & $1.2972$ & $1.3242$\\
+$10$ & $1.2416$ & $1.2666$ & $1.2873$\\
+$\to\infty$ & $1.2416$ & $1.2578$ & $1.2578$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{corollary}[partially ordered region]\label{cor:partial}
+If $r^2\le R_-$ and $s^4H(r^2)/8>R_+^4$, then $\rho$ is ordered and $\sigma,\tau$ are disordered. This holds, for example, at $(e^{2J},e^{2U})=(31/25,9/2)$ and at $(1.24,1.55)$.
+\end{corollary}
+
+At $J=0$ the product $\rho$ is an Ising model with coupling $U$, so it is ordered exactly when $e^{2U}>e^{2K_c^{\mathrm I}}$. The square trace shows that at $e^{4J}=1.5376$, just below $R_-$, the product $\rho$ is already ordered for $e^{2U}\ge1.55$, below the Ising value.
+
+\paragraph{The four-state Potts model.}
+On the diagonal $U=J$ put $\kappa_x=(\sigma_x,\tau_x)\in\{\pm1\}^2$. Then $J(\sigma_x\sigma_y+\tau_x\tau_y+\rho_x\rho_y)=4J\,\1_{\kappa_x=\kappa_y}-J$, so \eqref{eq:AT} is the four-state Potts model with weight $\exp\{\beta\sum\1_{\kappa_x=\kappa_y}\}$ and $\beta=4J$. The plus boundary condition becomes the monochromatic boundary condition $\kappa\equiv(+,+)$. On the diagonal the three spins $\sigma,\tau,\rho$ have the same magnetisation, so $\PP(\kappa_0=(+,+))-\frac14=\frac34m_\sigma$. Let $\beta_c^{(4)}$ be the critical point of the Potts model.
+
+\begin{corollary}[four-state Potts model]\label{cor:potts}
+\[
+ R_-<e^{\beta_c^{(4)}}<\frac{2150382}{10^6}.
+\]
+\end{corollary}
+
+\begin{proof}
+With $V=e^\beta=r^2$, Theorem~\ref{th:AT}(i) gives disorder for $V\le R_-$, and condition (ii) reads $(V^4+6V^2+1)/8>R_+^4$. The left side is increasing in $V$, and exact arithmetic confirms the inequality at $V=2150382/10^6$.
+\end{proof}
+
+For comparison, the inequalities of \cite{ACCN88} for the random-cluster model give $v_c(2)\le v_c(4)\le2v_c(2)$ for $v=e^\beta-1$, where $v_c(2)=e^{2K_c^{\mathrm I}}-1$. With \eqref{eq:input} they give the same lower bound and the upper bound $2R_+-1=2.16429$.
+
+\begin{remark}[related models]\label{rem:related}
+(a) For the three-state Potts model, the same inequalities give $v_c(2)\le v_c(3)\le\frac32v_c(2)$, hence $R_-<e^{\beta_c^{(3)}}<1+\frac32(R_+-1)=1.87322$. (b) The four-state clock model has angles $\theta_x\in\{0,\frac\pi2,\pi,\frac{3\pi}2\}$ and weight $\exp\{\beta\sum\cos(\theta_x-\theta_y)\}$. With $s^\pm_x=\cos\theta_x\pm\sin\theta_x\in\{\pm1\}$ one has $\cos(\theta_x-\theta_y)=\frac12(s^+_xs^+_y+s^-_xs^-_y)$, so the model consists of two independent Ising models with coupling $\beta/2$, and $R_-<e^{\beta_c}<R_+$.
+\end{remark}
+
+\section{The Blume--Capel model}\label{sec:BC}
+
+The Blume--Capel model has spins $S_x\in\{-1,0,1\}$ and Hamiltonian $-J\sum_{\langle xy\rangle}S_xS_y+D\sum_xS_x^2$. At inverse temperature $\beta$ put $K=\beta J$, $z=e^K$ and $a=-D/J$. The weight is
+\begin{equation}\label{eq:BC}
+ \exp\Bigl\{K\sum_{\langle xy\rangle}S_xS_y\Bigr\}\,w^{\sum_xS_x^2},\qquad w=e^{-\beta D}=z^{a},
+\end{equation}
+and we call $w$ the \emph{occupation activity}. For fixed $D/J$ let $K_c=K_c(D/J)=\inf\{K:m_+>0\}$. The model satisfies the FKG inequality for the order $-1<0<1$. Ginibre's inequalities, applied with the even single-site weight $w^{S^2}$, show that $m_+$ and $\langle S_0^2\rangle$ are nondecreasing in $K$ and in $\log w$.
+
+\begin{proposition}[comparison with Ising]\label{prop:BCuniv}
+For every $D\in\mathbb R$, $K_c(D/J)\ge K_c^{\mathrm I}$. In particular $e^{K_c}>\sqrt{R_-}=1.24162\ldots$.
+\end{proposition}
+
+\begin{proof}
+Condition on the occupation variables $n_x=S_x^2$. Given $n$, the signs of the occupied spins form an Ising model with coupling $K$ on the subgraph induced by the occupied sites, with plus boundary condition. Adding the missing sites and edges increases $\langle\sigma_0\rangle$ by the Griffiths inequalities, so $\langle S_0\rangle^{+}_\Lambda\le\langle\sigma_0\rangle^{\mathrm I,+}_{\Lambda,K}$, and the right side tends to $0$ for $K<K_c^{\mathrm I}$.
+\end{proof}
+
+In temperature units, Proposition~\ref{prop:BCuniv} reads $k_BT_c/J\le1/K_c^{\mathrm I}<2/\log R_-=4.6206\ldots$ for every $D$.
+
+\subsection{The two-copy representation}
+
+\begin{lemma}[{\cite[Lemma 4.1]{GKP24}}]\label{lem:lift}
+Let $w\ge\frac12$ and $L=\frac12\log(2w)\ge0$. Consider two Ising spins $\tau^1_x,\tau^2_x$ at each site with weight
+\[
+ \exp\Bigl\{\frac K4\sum_{\langle xy\rangle}\sum_{i,j=1}^2\tau^i_x\tau^j_y+L\sum_x\tau^1_x\tau^2_x\Bigr\}.
+\]
+Then $S_x=(\tau^1_x+\tau^2_x)/2$ has the law \eqref{eq:BC}, and the plus boundary condition for $\tau$ corresponds to the plus boundary condition for $S$.
+\end{lemma}
+
+\begin{proof}
+The two configurations with $S_x=0$ have total single-site weight $2e^{-L}$, and each of $S_x=\pm1$ has weight $e^{L}$. The ratio is $e^{2L}/2=w$. On each edge $\frac K4\sum_{i,j}\tau^i_x\tau^j_y=KS_xS_y$.
+\end{proof}
+
+For $w\ge\frac12$ the two-copy model is a ferromagnetic Ising model. It is invariant under translations and under exchanging the two copies at any single site. Hence $\langle\tau^i_0\tau^j_x\rangle=\langle S_0S_x\rangle$ for $x\ne0$, and $\langle S_x^2\rangle=\frac12(1+\langle\tau^1_x\tau^2_x\rangle)$. For $D\le0$ we have $w=z^a\ge1$, so the representation applies throughout this section.
+
+\subsection{Finite-ball criteria}
+
+Let $B=\{x\in\Z^3:\|x\|_1\le2\}$, a ball of $25$ sites, and let $b(x)$ be the number of edges from $x$ to $\Z^3\setminus B$. With $\langle\cdot\rangle_B$ the Blume--Capel measure on $B$ with free boundary condition, set
+\[
+ Q_B=\langle S_0^2\rangle_B,\qquad
+ T_B=\sum_{x\in B}b(x)\langle S_0S_x\rangle_B,\qquad
+ \Phi_B=4\tanh(K/4)\,T_B .
+\]
+These are functions of $(K,w)$, and $Q_B$ and $T_B$ are rational in $z$ and $w$. Let
+\[
+ I_0=\int_{[-\pi,\pi]^3}\frac{dk}{(2\pi)^3}\,\frac{1}{2\sum_{j=1}^3(1-\cos k_j)}=0.2527310098\ldots ,
+\]
+which is half of Watson's integral and has a closed form in terms of complete elliptic integrals \cite{GB00}.
+
+\begin{proposition}[disorder criterion]\label{prop:disorder}
+Let $w\ge\frac12$. If $\Phi_B(K,w)<1$, then $\langle S_0S_x\rangle_+\le\Phi_B^{\lfloor\|x\|_1/3\rfloor}$. In particular $m_+(K,w)=0$.
+\end{proposition}
+
+\begin{proof}
+Apply the finite-set criterion of Duminil-Copin and Tassion \cite[Lemma 2.7]{DCT16} to the two-copy model with the set $S=B\times\{1,2\}$. For the source $\tau^1_0$, each edge from $x\in B$ to $y\notin B$ gives four edges $\{\tau^i_x,\tau^j_y\}$ of the two-copy model, each with $\tanh(K/4)$ and, by copy symmetry, with $\langle\tau^1_0\tau^i_x\rangle_S=\langle S_0S_x\rangle_B$. So the quantity $\varphi(S)$ of \cite{DCT16} equals $\Phi_B$. Iterating the lemma along translates of $S$, each step advances at most three lattice units, which gives the bound. Finally $m_+^2\le\langle S_0S_x\rangle_+$ by FKG.
+\end{proof}
+
+\begin{proposition}[order criterion]\label{prop:order}
+If $Q_B(K,w)-I_0/K>0$, then $m_+(K,w)^2\ge Q_B(K,w)-I_0/K$.
+\end{proposition}
+
+\begin{proof}
+On an even torus $\mathbb T_n$, Ginibre's inequality gives $\langle S_0^2\rangle_{\mathbb T_n}\ge Q_B$: start from couplings supported in a copy of $B$, where the occupation at $0$ equals $Q_B$, and add the remaining edges one at a time. Write $K\sum S_xS_y=-\frac K2\sum(S_x-S_y)^2+3K\sum S_x^2$. The single-site weight $w^{S^2}e^{3KS^2}$ is even, so Gaussian domination \cite{FSS76,FILS78} bounds the Fourier transform of the two-point function by $\widehat G(k)\le[2K\sum_j(1-\cos k_j)]^{-1}$ for every nonzero $k$ in the dual torus. Fourier inversion of $\langle S_0^2\rangle$ gives
+\[
+ \liminf_{n\to\infty}\Bigl\langle\Bigl(n^{-3}\textstyle\sum_xS_x\Bigr)^2\Bigr\rangle_{\mathbb T_n}\ge Q_B-\frac{I_0}{K}.
+\]
+A positive second moment of the average spin forces the free energy in a uniform field $h$ to have a kink at $h=0$ with right derivative at least $\sqrt{Q_B-I_0/K}$. The right derivative equals $m_+$, because the free energy does not depend on the boundary condition \cite[Chapter 10]{FV17}, \cite{Bis09}.
+\end{proof}
+
+\subsection{Windows along the crystal field}
+
+For fixed $D/J$ the activity $w=z^a$ increases with $z$, so $\Phi_B$ and $Q_B$ increase along the curve. On a strip $a\in[k,k+1]$, disorder is hardest to certify at $a=k+1$ and order at $a=k$.
+
+\begin{theorem}\label{th:BC}
+For each line of Table~\ref{tab:BC} and every $D/J$ in the stated range,
+\[
+ z_-<e^{K_c(D/J)}<z_+ .
+\]
+\end{theorem}
+
+\begin{proof}
+For the strip $-(k+1)\le D/J\le-k$, exact rational arithmetic gives $\Phi_B<1$ at $(z,a)=(z_-,k+1)$ and $Q_B-I_0/K>0$ at $(z,a)=(z_+,k)$, using rational bounds for $\log z$, $\tanh(K/4)=(\sqrt z-1)/(\sqrt z+1)$ and $I_0$. By monotonicity in $K$ and $\log w$, Proposition~\ref{prop:disorder} gives $m_+=0$ for all $z\le z_-$ and all $a\le k+1$, and Proposition~\ref{prop:order} gives $m_+>0$ for all $z\ge z_+$ and all $a\ge k$. The finite-ball quantities are continuous, so both inequalities are strict.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Windows for the Blume--Capel model, $z_-<e^{K_c}<z_+$, equivalently $1/\log z_+<k_BT_c/J<1/\log z_-$, with the values of the two criteria at the endpoints. Except at $D=0$, the endpoints are the best values on the grid $10^{-3}\Z$.}
+\label{tab:BC}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+$D/J$ & $z_-$ & $z_+$ & $k_BT_c/J$ & $\Phi_B$ at $z_-$ & $Q_B-I_0/K$ at $z_+$\\
+\midrule
+$0$ & $1.3240$ & $1.4124$ & $(2.896,\ 3.564)$ & $0.99992$ & $1.43\times10^{-4}$\\
+$[-1,0]$ & $1.298$ & $1.413$ & $(2.892,\ 3.834)$ & $0.99574$ & $1.28\times10^{-3}$\\
+$[-2,-1]$ & $1.280$ & $1.379$ & $(3.111,\ 4.051)$ & $0.99307$ & $1.07\times10^{-3}$\\
+$[-3,-2]$ & $1.267$ & $1.357$ & $(3.275,\ 4.226)$ & $0.99428$ & $2.47\times10^{-3}$\\
+$[-4,-3]$ & $1.257$ & $1.341$ & $(3.408,\ 4.373)$ & $0.99483$ & $2.66\times10^{-3}$\\
+$[-5,-4]$ & $1.249$ & $1.329$ & $(3.515,\ 4.498)$ & $0.99345$ & $2.28\times10^{-3}$\\
+$[-6,-5]$ & $1.243$ & $1.320$ & $(3.601,\ 4.598)$ & $0.99775$ & $2.20\times10^{-3}$\\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\parbox{0.9\linewidth}{\footnotesize At $D=0$ the endpoints are $z_-=331/250$ and $z_+=137/97$. All decimals are rounded in the direction that keeps the stated inequalities true.}
+\end{table}
+
+As $D/J\to-\infty$ the vacancies disappear, the model tends to the Ising model, and $e^{K_c}\to e^{K_c^{\mathrm I}}\in(1.2416,1.2578)$. The ball criterion is designed for the three-state model and loses accuracy in this limit. From $D/J<-6$ on, its lower endpoint falls below the bound $\sqrt{R_-}$ of Proposition~\ref{prop:BCuniv}, which then takes over.
+
+\section{Discussion}\label{sec:discussion}
+
+\paragraph{Two uses of the Ising model.}
+The two halves of the paper use the Ising model in different ways. For the Ashkin--Teller and Potts models, the input is the Ising window \eqref{eq:input}, and the work lies in the comparison of Theorem~\ref{th:square}. For the Blume--Capel model, the input is the set of Ising methods, made available by Lemma~\ref{lem:lift}, and the finite-ball computation is done in the Blume--Capel model itself. Only Proposition~\ref{prop:BCuniv} uses \eqref{eq:input}.
+
+\paragraph{Comparison with simulations.}
+All numerical estimates in Table~\ref{tab:summary} lie inside the corresponding windows. The Ashkin--Teller windows become as narrow as the Ising window when $U\to\infty$ and widen as $U$ decreases. On the Potts line the window $(1.5416,2.1504)$ contains the estimate $1.875$ \cite{BBD08}, with the upper end further away. The Blume--Capel windows have relative widths between $6\%$ and $9\%$, set by the size of the $25$-site ball.
+
+\paragraph{Improvements.}
+Every bound in Sections~\ref{sec:AT} and \ref{sec:BC} is an explicit function of $R_\pm$ or of finite-ball quantities, so a sharper Ising window or a larger ball improves it without new arguments. The square trace only uses the positivity of the remainder in Lemma~\ref{lem:trace}. Summing out partners on larger plaquette systems, such as the six faces of a unit cube, should give larger effective couplings with the same proof. The comparison also applies to the asymmetric Ashkin--Teller model, since \eqref{eq:Fsq} only involves the couplings of the target and its partners.
+
+\section*{Code availability}
+The code is available at
+\begin{center}
+\url{https://github.com/whyihaveyou/cubic-spin-models-critical-bounds}.
+\end{center}
+All computations use exact rational arithmetic in Python, with the standard library only. The script \texttt{square\_trace.py} checks Lemmas~\ref{lem:partition} and \ref{lem:trace} and Theorem~\ref{th:square} on a $2\times2\times2$ box. The script \texttt{at\_potts\_windows.py} checks Table~\ref{tab:AT} and Corollaries~\ref{cor:partial} and \ref{cor:potts}. The script \texttt{bc\_windows.py} computes $Q_B$ and $T_B$ by exact summation over the ball and checks Table~\ref{tab:BC}; with the option \texttt{-{}-search} it recomputes the endpoints. The script \texttt{verify\_paper.py} reruns all checks and compares the output with the numbers in this paper.
+
+\begin{thebibliography}{99}
+
+\bibitem{FXL18} Ferrenberg, A. M., Xu, J. and Landau, D. P.: Pushing the limits of Monte Carlo simulations for the three-dimensional Ising model. \emph{Phys. Rev. E} \textbf{97}, 043301 (2018). \href{https://doi.org/10.1103/PhysRevE.97.043301}{doi:10.1103/PhysRevE.97.043301}
+
+\bibitem{Comp} Companion paper: Two-sided bounds for the critical coupling of the simple-cubic Ising ferromagnet. Preprint (2026).
+
+\bibitem{AT43} Ashkin, J. and Teller, E.: Statistics of two-dimensional lattices with four components. \emph{Phys. Rev.} \textbf{64}, 178--184 (1943). \href{https://doi.org/10.1103/PhysRev.64.178}{doi:10.1103/PhysRev.64.178}
+
+\bibitem{Wu82} Wu, F. Y.: The Potts model. \emph{Rev. Mod. Phys.} \textbf{54}, 235--268 (1982). \href{https://doi.org/10.1103/RevModPhys.54.235}{doi:10.1103/RevModPhys.54.235}
+
+\bibitem{ADG24} Aoun, Y., Dober, M. and Glazman, A.: Phase diagram of the Ashkin--Teller model. \emph{Commun. Math. Phys.} \textbf{405}, 37 (2024). \href{https://doi.org/10.1007/s00220-023-04925-0}{doi:10.1007/s00220-023-04925-0}
+
+\bibitem{DBGK80} Ditzian, R. V., Banavar, J. R., Grest, G. S. and Kadanoff, L. P.: Phase diagram for the Ashkin--Teller model in three dimensions. \emph{Phys. Rev. B} \textbf{22}, 2542--2553 (1980). \href{https://doi.org/10.1103/PhysRevB.22.2542}{doi:10.1103/PhysRevB.22.2542}
+
+\bibitem{Blu66} Blume, M.: Theory of the first-order magnetic phase change in UO$_2$. \emph{Phys. Rev.} \textbf{141}, 517--524 (1966). \href{https://doi.org/10.1103/PhysRev.141.517}{doi:10.1103/PhysRev.141.517}
+
+\bibitem{Cap66} Capel, H. W.: On the possibility of first-order phase transitions in Ising systems of triplet ions with zero-field splitting. \emph{Physica} \textbf{32}, 966--988 (1966). \href{https://doi.org/10.1016/0031-8914(66)90027-9}{doi:10.1016/0031-8914(66)90027-9}
+
+\bibitem{GKP24} Gunaratnam, T. S., Krachun, D. and Panagiotis, C.: Existence of a tricritical point for the Blume--Capel model on $\Z^d$. \emph{Probab. Math. Phys.} \textbf{5}, 785--845 (2024). \href{https://doi.org/10.2140/pmp.2024.5.785}{doi:10.2140/pmp.2024.5.785}
+
+\bibitem{MFB24} Moueddene, L., Fytas, N. G. and Berche, B.: Critical and tricritical behavior of the $d=3$ Blume--Capel model: results from small-scale Monte Carlo simulations. \emph{Phys. Rev. E} \textbf{110}, 064144 (2024). \href{https://doi.org/10.1103/PhysRevE.110.064144}{doi:10.1103/PhysRevE.110.064144}
+
+\bibitem{PV97} Pfister, C.-E. and Velenik, Y.: Random-cluster representation of the Ashkin--Teller model. \emph{J. Stat. Phys.} \textbf{88}, 1295--1331 (1997). \href{https://doi.org/10.1007/BF02732435}{doi:10.1007/BF02732435}
+
+\bibitem{SBM12} S\'a Barreto, F. C. and Mota, A. L.: Correlation equalities and some upper bounds for the critical temperature for spin one systems. \emph{Physica A} \textbf{391}, 5908--5917 (2012). \href{https://doi.org/10.1016/j.physa.2012.07.026}{doi:10.1016/j.physa.2012.07.026}
+
+\bibitem{DCT16} Duminil-Copin, H. and Tassion, V.: A new proof of the sharpness of the phase transition for Bernoulli percolation and the Ising model. \emph{Commun. Math. Phys.} \textbf{343}, 725--745 (2016). \href{https://doi.org/10.1007/s00220-015-2480-z}{doi:10.1007/s00220-015-2480-z}
+
+\bibitem{FSS76} Fr\"ohlich, J., Simon, B. and Spencer, T.: Infrared bounds, phase transitions and continuous symmetry breaking. \emph{Commun. Math. Phys.} \textbf{50}, 79--95 (1976). \href{https://doi.org/10.1007/BF01608557}{doi:10.1007/BF01608557}
+
+\bibitem{FILS78} Fr\"ohlich, J., Israel, R., Lieb, E. H. and Simon, B.: Phase transitions and reflection positivity. I. General theory and long range lattice models. \emph{Commun. Math. Phys.} \textbf{62}, 1--34 (1978). \href{https://doi.org/10.1007/BF01940327}{doi:10.1007/BF01940327}
+
+\bibitem{ACCN88} Aizenman, M., Chayes, J. T., Chayes, L. and Newman, C. M.: Discontinuity of the magnetization in one-dimensional $1/|x-y|^2$ Ising and Potts models. \emph{J. Stat. Phys.} \textbf{50}, 1--40 (1988). \href{https://doi.org/10.1007/BF01022985}{doi:10.1007/BF01022985}
+
+\bibitem{BBD08} Bazavov, A., Berg, B. A. and Dubey, S.: Phase transition properties of 3D Potts models. \emph{Nucl. Phys. B} \textbf{802}, 421--434 (2008). \href{https://doi.org/10.1016/j.nuclphysb.2008.04.020}{doi:10.1016/j.nuclphysb.2008.04.020}
+
+\bibitem{KS68} Kelly, D. G. and Sherman, S.: General Griffiths' inequalities on correlations in Ising ferromagnets. \emph{J. Math. Phys.} \textbf{9}, 466--484 (1968). \href{https://doi.org/10.1063/1.1664600}{doi:10.1063/1.1664600}
+
+\bibitem{Gin70} Ginibre, J.: General formulation of Griffiths' inequalities. \emph{Commun. Math. Phys.} \textbf{16}, 310--328 (1970). \href{https://doi.org/10.1007/BF01646537}{doi:10.1007/BF01646537}
+
+\bibitem{ABF87} Aizenman, M., Barsky, D. J. and Fern\'andez, R.: The phase transition in a general class of Ising-type models is sharp. \emph{J. Stat. Phys.} \textbf{47}, 343--374 (1987). \href{https://doi.org/10.1007/BF01007515}{doi:10.1007/BF01007515}
+
+\bibitem{GB00} Glasser, M. L. and Boersma, J.: Exact values for the cubic lattice Green functions. \emph{J. Phys. A} \textbf{33}, 5017--5023 (2000). \href{https://doi.org/10.1088/0305-4470/33/28/306}{doi:10.1088/0305-4470/33/28/306}
+
+\bibitem{FV17} Friedli, S. and Velenik, Y.: \emph{Statistical Mechanics of Lattice Systems: A Concrete Mathematical Introduction}. Cambridge University Press, Cambridge (2017). \href{https://doi.org/10.1017/9781316882603}{doi:10.1017/9781316882603}
+
+\bibitem{Bis09} Biskup, M.: Reflection positivity and phase transitions in lattice spin models. In: \emph{Methods of Contemporary Mathematical Statistical Physics}, Lecture Notes in Math. \textbf{1970}, pp.~1--86. Springer, Berlin (2009). \href{https://doi.org/10.1007/978-3-540-92796-9_1}{doi:10.1007/978-3-540-92796-9\_1}
+
+\end{thebibliography}
+
+\end{document}
