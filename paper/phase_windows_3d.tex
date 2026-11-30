@@ -35,7 +35,7 @@ The Ashkin--Teller, Potts and Blume--Capel models are classical generalisations 
 \section{Introduction}\label{sec:intro}
 
 \paragraph{The three-dimensional Ising model.}
-The nearest-neighbour Ising ferromagnet on the cubic lattice $\Z^3$ has no known exact solution, and its critical coupling $K_c^{\mathrm I}$ has long been known only numerically, $e^{2K_c^{\mathrm I}}\approx1.5579$ \cite{FXL18}. The companion paper \cite{Comp} proves the upper and lower bounds
+The nearest-neighbour Ising ferromagnet on the cubic lattice $\Z^3$ has no known exact solution. Its critical coupling is known very precisely from simulations, $K_c^{\mathrm I}=0.221654626(5)$, that is $e^{2K_c^{\mathrm I}}=1.55785403(2)$ \cite{FXL18}; see also \cite{TB96,Has10}. Its critical exponents are known to even higher precision from the conformal bootstrap \cite{KPSV16}. Classical rigorous bounds on $K_c^{\mathrm I}$ come from self-avoiding-walk expansions on the high-temperature side \cite{Fis67} and from the infrared bound on the low-temperature side \cite{FSS76}. The companion paper \cite{Comp} proves the upper and lower bounds
 \begin{equation}\label{eq:input}
  R_-<e^{2K_c^{\mathrm I}}<R_+,
 \end{equation}
@@ -46,9 +46,9 @@ where
 and $R_-$ is the explicit rational number \eqref{eq:Rminus}. A pair of upper and lower bounds on a critical parameter will be called a \emph{window}, and we call \eqref{eq:input} the \emph{Ising window}. Its width is about $2.6\%$ of its value. This paper asks what the Ising window, and the methods used to prove it, imply for other three-dimensional spin models.
 
 \paragraph{The models.}
-The \emph{Ashkin--Teller model} \cite{AT43} has two Ising spins $\sigma_x,\tau_x$ at each site, each with its own nearest-neighbour coupling $J$, and a four-spin coupling $U$ between the products $\rho_x=\sigma_x\tau_x$. It contains two decoupled Ising models ($U=0$) and the four-state Potts model ($U=J$) as special cases \cite{Wu82}. In two dimensions its phase diagram is understood rigorously \cite{ADG24}. In three dimensions simulations \cite{DBGK80} show three phases: a disordered phase, a fully ordered phase, and an intermediate phase in which the product $\rho$ is ordered while $\sigma$ and $\tau$ are not.
+The \emph{Ashkin--Teller model} \cite{AT43} has two Ising spins $\sigma_x,\tau_x$ at each site, each with its own nearest-neighbour coupling $J$, and a four-spin coupling $U$ between the products $\rho_x=\sigma_x\tau_x$. It contains two decoupled Ising models ($U=0$) and the four-state Potts model ($U=J$) as special cases \cite{Wu82}. In two dimensions its phase diagram is understood rigorously \cite{ADG24}. In three dimensions simulations \cite{DBGK80,AZ97,SKM08} show three phases: a disordered phase, a fully ordered phase, and an intermediate phase in which the product $\rho$ is ordered while $\sigma$ and $\tau$ are not. On the Potts line the transition is first order, and its location is known with seven-digit precision \cite{BBD08}.
 
-The \emph{Blume--Capel model} \cite{Blu66,Cap66} has spins $S_x\in\{-1,0,1\}$. The value $0$ is a vacancy, and a crystal field $D$ controls how costly occupied sites are. For $D$ below a tricritical value the transition is continuous and in the Ising universality class. Above it the transition becomes first order. The existence of a tricritical point was proved by Gunaratnam, Krachun and Panagiotis \cite{GKP24}, and its location has been estimated numerically \cite{MFB24}.
+The \emph{Blume--Capel model} \cite{Blu66,Cap66} has spins $S_x\in\{-1,0,1\}$. The value $0$ is a vacancy, and a crystal field $D$ controls how costly occupied sites are. For $D$ below a tricritical value the transition is continuous and in the Ising universality class. Above it the transition becomes first order. The existence of a tricritical point was proved by Gunaratnam, Krachun and Panagiotis \cite{GKP24}, and its location has been estimated numerically \cite{Des97,MFB24}. At $D=0$ simulations give $k_BT_c/J=3.1952(8)$ \cite{FT13} and $3.1964(3)$ \cite{MFB24}.
 
 \paragraph{What is known rigorously.}
 For both models, standard arguments prove that phase transitions occur, and correlation inequalities relate them to the Ising model \cite{PV97,GKP24}. Explicit numerical bounds on their critical points are rare. An example is the bound $k_BT_c/J\le3.678$ for the Blume--Capel model at $D=0$, obtained from correlation identities \cite{SBM12}. The aim of this paper is to provide such bounds systematically, with explicit and checkable constants.
@@ -70,18 +70,18 @@ Table~\ref{tab:summary} collects the main bounds, and Figure~\ref{fig:windows} s
 
 \begin{table}[t]
 \centering
-\caption{Main bounds. The critical parameters are defined in Sections~\ref{sec:AT} and \ref{sec:BC}. Numerical estimates are from simulations.}
+\caption{Main bounds, compared with numerical estimates from simulations. The critical parameters are defined in Sections~\ref{sec:AT} and \ref{sec:BC}. Numbers in parentheses are the quoted uncertainties in the last digits. The Potts values are converted from the estimates of $\beta_t$ in \cite{BB07,BBD08}, whose coupling is $\beta/2$ in our convention.}
 \label{tab:summary}
 \begin{tabular}{@{}llccl@{}}
 \toprule
 model & parameter & window & numerical & reference\\
 \midrule
-Ising (input) & $e^{2K_c}$ & $(1.5416,\ 1.5822)$ & $1.5579$ & \eqref{eq:input}, \cite{FXL18}\\
+Ising (input) & $e^{2K_c}$ & $(1.5416,\ 1.5822)$ & $1.55785403(2)$ & \eqref{eq:input}, \cite{FXL18}\\
 Ashkin--Teller, $e^{2U}=9/2$ & $e^{2J_c^\sigma}$ & $(1.2416,\ 1.2972)$ & -- & Table~\ref{tab:AT}\\
-four-state Potts & $e^{\beta_c}$ & $(1.5416,\ 2.1504)$ & $1.875$ & Cor.~\ref{cor:potts}, \cite{BBD08}\\
-three-state Potts & $e^{\beta_c}$ & $(1.5416,\ 1.8733)$ & -- & Rem.~\ref{rem:related}\\
-four-state clock & $e^{\beta_c}$ & $(1.5416,\ 1.5822)$ & $1.5579$ & Rem.~\ref{rem:related}\\
-Blume--Capel, $D=0$ & $k_BT_c/J$ & $(2.896,\ 3.564)$ & $3.196$ & Thm.~\ref{th:BC}, \cite{MFB24}\\
+four-state Potts & $e^{\beta_c}$ & $(1.5416,\ 2.1504)$ & $1.874999(7)$ & Cor.~\ref{cor:potts}, \cite{BBD08}\\
+three-state Potts & $e^{\beta_c}$ & $(1.5416,\ 1.8733)$ & $1.73423(1)$ & Rem.~\ref{rem:related}, \cite{BB07}\\
+four-state clock & $e^{\beta_c}$ & $(1.5416,\ 1.5822)$ & $1.55785403(2)$ & Rem.~\ref{rem:related}, \cite{FXL18}\\
+Blume--Capel, $D=0$ & $k_BT_c/J$ & $(2.896,\ 3.564)$ & $3.1964(3)$ & Thm.~\ref{th:BC}, \cite{MFB24}\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -89,7 +89,7 @@ Blume--Capel, $D=0$ & $k_BT_c/J$ & $(2.896,\ 3.564)$ & $3.196$ & Thm.~\ref{th:BC
 \begin{figure}[t]
 \centering
 \includegraphics[width=\textwidth]{fig_phase_windows.pdf}
-\caption{Regions certified in this paper. (a) Ashkin--Teller model with $r=e^{2J}$ and $s=e^{2U}$. To the left of the vertical line $e^{4J}=R_-$ the spins $\sigma,\tau$ are disordered, and above the green curve the product $\rho$ is ordered. To the right of the solid red curve $\sigma,\tau$ are ordered by the square trace; the dashed curve is the single-edge trace. The thick segment on the diagonal $U=J$ is the four-state Potts window. (b) Blume--Capel model, in temperature units $k_BT_c/J=1/K_c$. The grey staircase is the window of Theorem~\ref{th:BC} on each unit strip of $D/J$: the model is ordered below it and disordered above it. The black bar is the window at $D=0$, and the circle is the Monte Carlo estimate there \cite{MFB24}. The dashed line is the bound of Proposition~\ref{prop:BCuniv}, valid for every $D$.}
+\caption{Regions certified in this paper. (a) Ashkin--Teller model with $r=e^{2J}$ and $s=e^{2U}$. To the left of the vertical line $e^{4J}=R_-$ the spins $\sigma,\tau$ are disordered, and above the green curve the product $\rho$ is ordered. To the right of the solid red curve $\sigma,\tau$ are ordered by the square trace; the dashed curve is the single-edge trace. The thick segment on the diagonal $U=J$ is the four-state Potts window. (b) Blume--Capel model, in temperature units $k_BT_c/J=1/K_c$. The grey staircase is the window of Theorem~\ref{th:BC} on each unit strip of $D/J$: the model is ordered below it and disordered above it. The black bar is the window at $D=0$, and the circle is the Monte Carlo estimate $3.1964(3)$ there \cite{MFB24}. The dashed line is the bound of Proposition~\ref{prop:BCuniv}, valid for every $D$.}
 \label{fig:windows}
 \end{figure}
 
@@ -256,10 +256,10 @@ On the diagonal $U=J$ put $\kappa_x=(\sigma_x,\tau_x)\in\{\pm1\}^2$. Then $J(\si
 With $V=e^\beta=r^2$, Theorem~\ref{th:AT}(i) gives disorder for $V\le R_-$, and condition (ii) reads $(V^4+6V^2+1)/8>R_+^4$. The left side is increasing in $V$, and exact arithmetic confirms the inequality at $V=2150382/10^6$.
 \end{proof}
 
-For comparison, the inequalities of \cite{ACCN88} for the random-cluster model give $v_c(2)\le v_c(4)\le2v_c(2)$ for $v=e^\beta-1$, where $v_c(2)=e^{2K_c^{\mathrm I}}-1$. With \eqref{eq:input} they give the same lower bound and the upper bound $2R_+-1=2.16429$.
+For comparison, the inequalities of \cite{ACCN88} for the random-cluster model give $v_c(2)\le v_c(4)\le2v_c(2)$ for $v=e^\beta-1$, where $v_c(2)=e^{2K_c^{\mathrm I}}-1$. With \eqref{eq:input} they give the same lower bound and the upper bound $2R_+-1=2.16429$. Simulations locate the first-order transition at $e^{\beta_c^{(4)}}=1.874999(7)$ \cite{BBD08}.
 
 \begin{remark}[related models]\label{rem:related}
-(a) For the three-state Potts model, the same inequalities give $v_c(2)\le v_c(3)\le\frac32v_c(2)$, hence $R_-<e^{\beta_c^{(3)}}<1+\frac32(R_+-1)=1.87322$. (b) The four-state clock model has angles $\theta_x\in\{0,\frac\pi2,\pi,\frac{3\pi}2\}$ and weight $\exp\{\beta\sum\cos(\theta_x-\theta_y)\}$. With $s^\pm_x=\cos\theta_x\pm\sin\theta_x\in\{\pm1\}$ one has $\cos(\theta_x-\theta_y)=\frac12(s^+_xs^+_y+s^-_xs^-_y)$, so the model consists of two independent Ising models with coupling $\beta/2$, and $R_-<e^{\beta_c}<R_+$.
+(a) For the three-state Potts model, the same inequalities give $v_c(2)\le v_c(3)\le\frac32v_c(2)$, hence $R_-<e^{\beta_c^{(3)}}<1+\frac32(R_+-1)=1.87322$, compared with the numerical value $1.73423(1)$ \cite{JV97,BB07}. (b) The four-state clock model has angles $\theta_x\in\{0,\frac\pi2,\pi,\frac{3\pi}2\}$ and weight $\exp\{\beta\sum\cos(\theta_x-\theta_y)\}$. With $s^\pm_x=\cos\theta_x\pm\sin\theta_x\in\{\pm1\}$ one has $\cos(\theta_x-\theta_y)=\frac12(s^+_xs^+_y+s^-_xs^-_y)$, so the model consists of two independent Ising models with coupling $\beta/2$, and $R_-<e^{\beta_c}<R_+$.
 \end{remark}
 
 \section{The Blume--Capel model}\label{sec:BC}
@@ -374,7 +374,7 @@ As $D/J\to-\infty$ the vacancies disappear, the model tends to the Ising model, 
 The two halves of the paper use the Ising model in different ways. For the Ashkin--Teller and Potts models, the input is the Ising window \eqref{eq:input}, and the work lies in the comparison of Theorem~\ref{th:square}. For the Blume--Capel model, the input is the set of Ising methods, made available by Lemma~\ref{lem:lift}, and the finite-ball computation is done in the Blume--Capel model itself. Only Proposition~\ref{prop:BCuniv} uses \eqref{eq:input}.
 
 \paragraph{Comparison with simulations.}
-All numerical estimates in Table~\ref{tab:summary} lie inside the corresponding windows. The Ashkin--Teller windows become as narrow as the Ising window when $U\to\infty$ and widen as $U$ decreases. On the Potts line the window $(1.5416,2.1504)$ contains the estimate $1.875$ \cite{BBD08}, with the upper end further away. The Blume--Capel windows have relative widths between $6\%$ and $9\%$, set by the size of the $25$-site ball.
+All numerical estimates in Table~\ref{tab:summary} lie inside the corresponding windows. The Ashkin--Teller windows become as narrow as the Ising window when $U\to\infty$ and widen as $U$ decreases. On the Potts line the window $(1.5416,2.1504)$ contains the estimate $1.874999(7)$ \cite{BBD08}, with the upper end further away. At $D=0$ the Blume--Capel window $(2.896,3.564)$ contains the estimates $3.1952(8)$ \cite{FT13} and $3.1964(3)$ \cite{MFB24}. The Blume--Capel windows have relative widths between $6\%$ and $9\%$, set by the size of the $25$-site ball.
 
 \paragraph{Improvements.}
 Every bound in Sections~\ref{sec:AT} and \ref{sec:BC} is an explicit function of $R_\pm$ or of finite-ball quantities, so a sharper Ising window or a larger ball improves it without new arguments. The square trace only uses the positivity of the remainder in Lemma~\ref{lem:trace}. Summing out partners on larger plaquette systems, such as the six faces of a unit cube, should give larger effective couplings with the same proof. The comparison also applies to the asymmetric Ashkin--Teller model, since \eqref{eq:Fsq} only involves the couplings of the target and its partners.
@@ -386,6 +386,16 @@ The code is available at \url{https://github.com/whyihaveyou/cubic-spin-models-c
 
 \bibitem{FXL18} Ferrenberg, A. M., Xu, J. and Landau, D. P.: Pushing the limits of Monte Carlo simulations for the three-dimensional Ising model. \emph{Phys. Rev. E} \textbf{97}, 043301 (2018). \href{https://doi.org/10.1103/PhysRevE.97.043301}{doi:10.1103/PhysRevE.97.043301}
 
+\bibitem{TB96} Talapov, A. L. and Bl\"ote, H. W. J.: The magnetization of the 3D Ising model. \emph{J. Phys. A} \textbf{29}, 5727--5733 (1996). \href{https://doi.org/10.1088/0305-4470/29/17/042}{doi:10.1088/0305-4470/29/17/042}
+
+\bibitem{Has10} Hasenbusch, M.: Finite size scaling study of lattice models in the three-dimensional Ising universality class. \emph{Phys. Rev. B} \textbf{82}, 174433 (2010). \href{https://doi.org/10.1103/PhysRevB.82.174433}{doi:10.1103/PhysRevB.82.174433}
+
+\bibitem{KPSV16} Kos, F., Poland, D., Simmons-Duffin, D. and Vichi, A.: Precision islands in the Ising and $O(N)$ models. \emph{J. High Energy Phys.} \textbf{2016}(8), 036 (2016). \href{https://doi.org/10.1007/JHEP08(2016)036}{doi:10.1007/JHEP08(2016)036}
+
+\bibitem{Fis67} Fisher, M. E.: Critical temperatures of anisotropic Ising lattices. II. General upper bounds. \emph{Phys. Rev.} \textbf{162}, 480--485 (1967). \href{https://doi.org/10.1103/PhysRev.162.480}{doi:10.1103/PhysRev.162.480}
+
+\bibitem{FSS76} Fr\"ohlich, J., Simon, B. and Spencer, T.: Infrared bounds, phase transitions and continuous symmetry breaking. \emph{Commun. Math. Phys.} \textbf{50}, 79--95 (1976). \href{https://doi.org/10.1007/BF01608557}{doi:10.1007/BF01608557}
+
 \bibitem{Comp} Companion paper: Two-sided bounds for the critical coupling of the simple-cubic Ising ferromagnet. Preprint (2026).
 
 \bibitem{AT43} Ashkin, J. and Teller, E.: Statistics of two-dimensional lattices with four components. \emph{Phys. Rev.} \textbf{64}, 178--184 (1943). \href{https://doi.org/10.1103/PhysRev.64.178}{doi:10.1103/PhysRev.64.178}
@@ -396,13 +406,23 @@ The code is available at \url{https://github.com/whyihaveyou/cubic-spin-models-c
 
 \bibitem{DBGK80} Ditzian, R. V., Banavar, J. R., Grest, G. S. and Kadanoff, L. P.: Phase diagram for the Ashkin--Teller model in three dimensions. \emph{Phys. Rev. B} \textbf{22}, 2542--2553 (1980). \href{https://doi.org/10.1103/PhysRevB.22.2542}{doi:10.1103/PhysRevB.22.2542}
 
+\bibitem{AZ97} Arnold, P. and Zhang, Y.: Monte Carlo study of very weakly first-order transitions in the three-dimensional Ashkin--Teller model. \emph{Nucl. Phys. B} \textbf{501}, 803--837 (1997). \href{https://doi.org/10.1016/S0550-3213(97)00405-7}{doi:10.1016/S0550-3213(97)00405-7}
+
+\bibitem{SKM08} Szukowski, G., Kamieniarz, G. and Musia\l, G.: Verification of Ising phase transitions in the three-dimensional Ashkin--Teller model using Monte Carlo simulations. \emph{Phys. Rev. E} \textbf{77}, 031124 (2008). \href{https://doi.org/10.1103/PhysRevE.77.031124}{doi:10.1103/PhysRevE.77.031124}
+
+\bibitem{BBD08} Bazavov, A., Berg, B. A. and Dubey, S.: Phase transition properties of 3D Potts models. \emph{Nucl. Phys. B} \textbf{802}, 421--434 (2008). \href{https://doi.org/10.1016/j.nuclphysb.2008.04.020}{doi:10.1016/j.nuclphysb.2008.04.020}
+
 \bibitem{Blu66} Blume, M.: Theory of the first-order magnetic phase change in UO$_2$. \emph{Phys. Rev.} \textbf{141}, 517--524 (1966). \href{https://doi.org/10.1103/PhysRev.141.517}{doi:10.1103/PhysRev.141.517}
 
 \bibitem{Cap66} Capel, H. W.: On the possibility of first-order phase transitions in Ising systems of triplet ions with zero-field splitting. \emph{Physica} \textbf{32}, 966--988 (1966). \href{https://doi.org/10.1016/0031-8914(66)90027-9}{doi:10.1016/0031-8914(66)90027-9}
 
 \bibitem{GKP24} Gunaratnam, T. S., Krachun, D. and Panagiotis, C.: Existence of a tricritical point for the Blume--Capel model on $\Z^d$. \emph{Probab. Math. Phys.} \textbf{5}, 785--845 (2024). \href{https://doi.org/10.2140/pmp.2024.5.785}{doi:10.2140/pmp.2024.5.785}
 
+\bibitem{Des97} Deserno, M.: Tricriticality and the Blume--Capel model: a Monte Carlo study within the microcanonical ensemble. \emph{Phys. Rev. E} \textbf{56}, 5204--5210 (1997). \href{https://doi.org/10.1103/PhysRevE.56.5204}{doi:10.1103/PhysRevE.56.5204}
+
 \bibitem{MFB24} Moueddene, L., Fytas, N. G. and Berche, B.: Critical and tricritical behavior of the $d=3$ Blume--Capel model: results from small-scale Monte Carlo simulations. \emph{Phys. Rev. E} \textbf{110}, 064144 (2024). \href{https://doi.org/10.1103/PhysRevE.110.064144}{doi:10.1103/PhysRevE.110.064144}
+
+\bibitem{FT13} Fytas, N. G. and Theodorakis, P. E.: Universality aspects of the 2d random-bond Ising and 3d Blume--Capel models. \emph{Eur. Phys. J. B} \textbf{86}, 30 (2013). \href{https://doi.org/10.1140/epjb/e2012-30705-x}{doi:10.1140/epjb/e2012-30705-x}
 
 \bibitem{PV97} Pfister, C.-E. and Velenik, Y.: Random-cluster representation of the Ashkin--Teller model. \emph{J. Stat. Phys.} \textbf{88}, 1295--1331 (1997). \href{https://doi.org/10.1007/BF02732435}{doi:10.1007/BF02732435}
 
@@ -410,19 +430,19 @@ The code is available at \url{https://github.com/whyihaveyou/cubic-spin-models-c
 
 \bibitem{DCT16} Duminil-Copin, H. and Tassion, V.: A new proof of the sharpness of the phase transition for Bernoulli percolation and the Ising model. \emph{Commun. Math. Phys.} \textbf{343}, 725--745 (2016). \href{https://doi.org/10.1007/s00220-015-2480-z}{doi:10.1007/s00220-015-2480-z}
 
-\bibitem{FSS76} Fr\"ohlich, J., Simon, B. and Spencer, T.: Infrared bounds, phase transitions and continuous symmetry breaking. \emph{Commun. Math. Phys.} \textbf{50}, 79--95 (1976). \href{https://doi.org/10.1007/BF01608557}{doi:10.1007/BF01608557}
-
 \bibitem{FILS78} Fr\"ohlich, J., Israel, R., Lieb, E. H. and Simon, B.: Phase transitions and reflection positivity. I. General theory and long range lattice models. \emph{Commun. Math. Phys.} \textbf{62}, 1--34 (1978). \href{https://doi.org/10.1007/BF01940327}{doi:10.1007/BF01940327}
 
 \bibitem{ACCN88} Aizenman, M., Chayes, J. T., Chayes, L. and Newman, C. M.: Discontinuity of the magnetization in one-dimensional $1/|x-y|^2$ Ising and Potts models. \emph{J. Stat. Phys.} \textbf{50}, 1--40 (1988). \href{https://doi.org/10.1007/BF01022985}{doi:10.1007/BF01022985}
 
-\bibitem{BBD08} Bazavov, A., Berg, B. A. and Dubey, S.: Phase transition properties of 3D Potts models. \emph{Nucl. Phys. B} \textbf{802}, 421--434 (2008). \href{https://doi.org/10.1016/j.nuclphysb.2008.04.020}{doi:10.1016/j.nuclphysb.2008.04.020}
+\bibitem{BB07} Bazavov, A. and Berg, B. A.: Normalized entropy density of the 3D 3-state Potts model. \emph{Phys. Rev. D} \textbf{75}, 094506 (2007). \href{https://doi.org/10.1103/PhysRevD.75.094506}{doi:10.1103/PhysRevD.75.094506}
 
 \bibitem{KS68} Kelly, D. G. and Sherman, S.: General Griffiths' inequalities on correlations in Ising ferromagnets. \emph{J. Math. Phys.} \textbf{9}, 466--484 (1968). \href{https://doi.org/10.1063/1.1664600}{doi:10.1063/1.1664600}
 
 \bibitem{Gin70} Ginibre, J.: General formulation of Griffiths' inequalities. \emph{Commun. Math. Phys.} \textbf{16}, 310--328 (1970). \href{https://doi.org/10.1007/BF01646537}{doi:10.1007/BF01646537}
 
 \bibitem{ABF87} Aizenman, M., Barsky, D. J. and Fern\'andez, R.: The phase transition in a general class of Ising-type models is sharp. \emph{J. Stat. Phys.} \textbf{47}, 343--374 (1987). \href{https://doi.org/10.1007/BF01007515}{doi:10.1007/BF01007515}
+
+\bibitem{JV97} Janke, W. and Villanova, R.: Three-dimensional 3-state Potts model revisited with new techniques. \emph{Nucl. Phys. B} \textbf{489}, 679--696 (1997). \href{https://doi.org/10.1016/S0550-3213(96)00710-9}{doi:10.1016/S0550-3213(96)00710-9}
 
 \bibitem{GB00} Glasser, M. L. and Boersma, J.: Exact values for the cubic lattice Green functions. \emph{J. Phys. A} \textbf{33}, 5017--5023 (2000). \href{https://doi.org/10.1088/0305-4470/33/28/306}{doi:10.1088/0305-4470/33/28/306}
 
