@@ -5,6 +5,7 @@
 \usepackage{lmodern}
 \usepackage{microtype}
 \usepackage{xcolor}
+\usepackage{xurl}
 \usepackage[skip=6pt,font=small]{caption}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 
@@ -379,11 +380,7 @@ All numerical estimates in Table~\ref{tab:summary} lie inside the corresponding 
 Every bound in Sections~\ref{sec:AT} and \ref{sec:BC} is an explicit function of $R_\pm$ or of finite-ball quantities, so a sharper Ising window or a larger ball improves it without new arguments. The square trace only uses the positivity of the remainder in Lemma~\ref{lem:trace}. Summing out partners on larger plaquette systems, such as the six faces of a unit cube, should give larger effective couplings with the same proof. The comparison also applies to the asymmetric Ashkin--Teller model, since \eqref{eq:Fsq} only involves the couplings of the target and its partners.
 
 \section*{Code availability}
-The code is available at
-\begin{center}
-\url{https://github.com/whyihaveyou/cubic-spin-models-critical-bounds}.
-\end{center}
-All computations use exact rational arithmetic in Python, with the standard library only. The script \texttt{square\_trace.py} checks Lemmas~\ref{lem:partition} and \ref{lem:trace} and Theorem~\ref{th:square} on a $2\times2\times2$ box. The script \texttt{at\_potts\_windows.py} checks Table~\ref{tab:AT} and Corollaries~\ref{cor:partial} and \ref{cor:potts}. The script \texttt{bc\_windows.py} computes $Q_B$ and $T_B$ by exact summation over the ball and checks Table~\ref{tab:BC}; with the option \texttt{-{}-search} it recomputes the endpoints. The script \texttt{verify\_paper.py} reruns all checks and compares the output with the numbers in this paper.
+The code is available at \url{https://github.com/whyihaveyou/cubic-spin-models-critical-bounds}. All computations use exact rational arithmetic in Python, with the standard library only. The script \texttt{square\_trace.py} checks Lemmas~\ref{lem:partition} and \ref{lem:trace} and Theorem~\ref{th:square} on a $2\times2\times2$ box. The script \texttt{at\_potts\_windows.py} checks Table~\ref{tab:AT} and Corollaries~\ref{cor:partial} and \ref{cor:potts}. The script \texttt{bc\_windows.py} computes $Q_B$ and $T_B$ by exact summation over the ball and checks Table~\ref{tab:BC}; with the option \texttt{-{}-search} it recomputes the endpoints. The script \texttt{verify\_paper.py} reruns all checks and compares the output with the numbers in this paper.
 
 \begin{thebibliography}{99}
 
